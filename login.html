@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <!-- Bootstral ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========================================== -->
+    <!-- 1. Dark/Light Mode மாற்றுவதற்கான மேல்பக்கப் பொத்தான் -->
+    <!-- ========================================== -->
+    <!-- position-absolute: திரையின் மேல் வலது மூலையில் நிறுத்துகிறது -->
+    <div class="position-absolute top-0 end-0 p-3">
+        <!-- id="themeToggleBtn": JS மூலம் Theme மாற்ற உதவும் பொத்தான் -->
+        <button id="themeToggleBtn" class="btn btn-outline-secondary rounded-circle">
+            <!-- id="themeIcon": நிலா/சூரியன் ஐகானை JS மூலம் மாற்ற உதவும் -->
+            <i class="bi bi-moon-fill" id="themeIcon"></i>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. மைய வடிவமைப்பு கார்டு (Main Centered Container) -->
+    <!-- ========================================== -->
+    <!-- min-vh-100 & justify/align-center: திரையின் நடுவில் கொண்டு வர உதவும் -->
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+        <!-- card, shadow-lg, rounded-4: அழகான வெள்ளை அட்டை, நிழல் மற்றும் வளைந்த முனைகள் -->
+        <div class="card p-4 shadow-lg border-0 rounded-4" style="max-width: 400px; width: 100%;">
+
+            <!-- தலைப்பு மற்றும் சிறிய விளக்கம் -->
+            <h3 class="text-center fw-bold mb-1">AI Web App</h3>
+            <p class="text-center text-muted small mb-4">உங்கள் கணக்கில் உள்நுழையவும்</p>
+
+            <!-- ========================================== -->
+            <!-- 3. பொதுவான பிழைச் செய்தி காட்டும் பகுதி (Global Error) -->
+            <!-- ========================================== -->
+            <!-- d-none: இயல்பாக மறைந்திருக்கும், JS மூலம் பிழை வந்தால் மட்டுமே வெளிப்படும் -->
+            <div id="globalError" class="alert alert-danger d-none text-center p-2 small" role="alert"></div>
+
+            <!-- ========================================== -->
+            <!-- 4. உள்நுழைவு படிவம் (Login Form) -->
+            <!-- ========================================== -->
+            <!-- novalidate: பிரௌசரின் சொந்த Validation-ஐத் தடுத்து JS Validation-ஐ இயங்க வைக்கும் -->
+            <form id="loginForm" novalidate>
+
+                <!-- ========================================== -->
+                <!-- படி 2.1: மின்னஞ்சல் உள்ளீட்டுப் புலம் (Email Input) -->
+                <!-- ========================================== -->
+                <div class="mb-3">
+                    <label for="emailInput" class="form-label small fw-bold">மின்னஞ்சல் (Email)</label>
+                    <!-- type="email" & id="emailInput": மின்னஞ்சல் பெற பயன்படும் -->
+                    <input type="email" class="form-control" id="emailInput" placeholder="name@example.com">
+                    <!-- id="emailError": மின்னஞ்சல் பிழைச் செய்திக்கான காலி இடம் -->
+                    <div id="emailError" class="text-danger small mt-1 d-none"></div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- படி 2.2 & 2.3: கடவுச்சொல், கண் ஐகான் & Strength Bar -->
+                <!-- ========================================== -->
+                <div class="mb-3">
+                    <label for="passwordInput" class="form-label small fw-bold">கடவுச்சொல் (Password)</label>
+
+                    <!-- input-group: கடவுச்சொல் பெட்டியையும் கண் ஐகான் பட்டனையும் ஒரே வரியில் இணைக்கும் -->
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="passwordInput" placeholder="••••••••">
+                        <!-- id="togglePasswordBtn": கண் ஐகானைக் கிளிக் செய்ய பயன்படும் பொத்தான் -->
+                        <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                            <i class="bi bi-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+
+                    <!-- படி 2.3: Password Strength Indicator (பலத்தைக் காட்டும் கோடு) -->
+                    <div class="progress mt-2" style="height: 5px;">
+                        <!-- id="strengthBar": JS மூலம் இதனின் நீளத்தையும் நிறத்தையும் மாற்றுவோம் -->
+                        <div id="strengthBar" class="progress-bar bg-danger" role="progressbar" style="width: 0%;">
+                        </div>
+                    </div>
+                    <!-- id="strengthText": Weak/Medium/Strong என்ற உரையை எழுத பயன்படும் -->
+                    <small id="strengthText" class="text-muted d-block mt-1" style="font-size: 0.75rem;"></small>
+
+                    <!-- id="passwordError": கடவுச்சொல் பிழைச் செய்திக்கான காலி இடம் -->
+                    <div id="passwordError" class="text-danger small mt-1 d-none"></div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- படி 2.4: Remember Me Checkbox (நினைவில் கொள்க) -->
+                <!-- ========================================== -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <!-- id="rememberMeCheckbox": Tick செய்துள்ளாரா என JS-ல் செக் செய்ய பயன்படும் -->
+                        <input class="form-check-input" type="checkbox" id="rememberMeCheckbox">
+                        <label class="form-check-label small" for="rememberMeCheckbox">
+                            Remember me
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- படி 2.5: உள்நுழைவுப் பொத்தான் & Loading Spinner -->
+                <!-- ========================================== -->
+                <!-- type="submit" & id="loginBtn": படிவத்தை அனுப்பும் பிரதான பொத்தான் -->
+                <button type="submit" id="loginBtn" class="btn btn-primary w-100 fw-bold py-2">
+                    <span id="btnText">Login</span>
+                    <!-- id="btnSpinner": Promise 2 sec தாமதத்தின் போது சுழலும் Spinner -->
+                    <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

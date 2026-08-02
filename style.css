@@ -1,0 +1,68 @@
+/* ==========================================
+   படி 5: Dark / Light Mode Styles
+   ========================================== */
+
+/* 1. Body-யில் dark-mode Class இருக்கும்போது முழுப் பக்கத்தின் பின்னணியை மாற்றுகிறது */
+body.dark-mode {
+    background-color: #121212 !important;
+    /* அடர் கருப்பு பின்னணி */
+    color: #f8f9fa !important;
+    /* வெள்ளை நிற எழுத்துக்கள் */
+    transition: all 0.3s ease;
+    /* நிறம் மாறும்போது மென்மையாக (Smooth) மாற */
+}
+
+/* 2. Dark Mode-ல் லாகின் கார்டு (Login Form Card) கருப்பாக மாற */
+body.dark-mode .card {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 3. Dark Mode-ல் Input பெட்டிகள் (Email & Password Box) கருப்பாக மாற */
+body.dark-mode .form-control {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border-color: #444444 !important;
+}
+
+/* 4. Input பெட்டியில் கிளிக் செய்யும்போது (Focus) வெளிச்சமாக மாற */
+body.dark-mode .form-control:focus {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border-color: #0d6efd !important;
+}
+
+/* 5. Dark Mode-ல் Input பெட்டியின் அடியில் உள்ள கண் ஐகான் பொத்தான் */
+body.dark-mode .input-group-text {
+    background-color: #333333 !important;
+    color: #ffffff !important;
+    border-color: #444444 !important;
+}
+
+/* ==========================================
+   Dark Mode - விடுபட்ட எழுத்துக்களுக்கான CSS Fix
+   ========================================== */
+
+/* 1. "உங்கள் கணக்கில் உள்நுழையவும்" என்ற மெல்லிய உரை (text-muted / text-secondary) வெள்ளையாக மாற */
+body.dark-mode .text-muted,
+body.dark-mode .text-secondary {
+    color: #cccccc !important;
+    /* லேசான சாம்பல் நிறம் */
+}
+
+/* 2. Input பெட்டிக்குள் இருக்கும் Placeholder எழுத்துக்கள் (name@example.com) தெளிவா தெரிய */
+body.dark-mode .form-control::placeholder {
+    color: #888888 !important;
+    /* தெளிவாகத் தெரியும் சாம்பல் நிறம் */
+    opacity: 1;
+    /* பிரகாசத்தை அதிகப்படுத்த */
+}
+
+/* 3. கண் ஐகான் பொத்தான் (Eye Icon Box) சரியாகத் தெரிய */
+body.dark-mode .input-group-text {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border-color: #444444 !important;
+}
