@@ -38,7 +38,7 @@ const btnSpinner = document.getElementById('btnSpinner');         // சுழ�
 
 // சோதனைகாக நமது போலி தரவுத்தளத்தில் (Fake Database) ஒரு பயனரின் தகவலைச் சேமித்து வைக்கிறோம்
 const mockUser = {
-    email: 'gide@gmail.com',
+    email: 'gideon@gmail.com',
     password: 'Gide@1234'
 };
 
@@ -46,7 +46,7 @@ const mockUser = {
 
 
 // ==========================================
-// உதவிச் செயல்பாடுகள் (Helper Functions for Errors) MAIL AND PASSWORD
+// உதவிச் செயல்பாடுகள் (Helper Functions for Errors) FOR MAIL AND PASSWORD
 // ==========================================
 
 // பிழைச் செய்தியைக் காட்டும் செயல்பாடு (showError)
@@ -115,7 +115,7 @@ function validateEmailInput() {
     if (emailValue === '') {
 
         // காலியாக இருந்தால் பிழைச் செய்தியைக் காட்டுகிறது
-        showError(emailError, 'மின்னஞ்சல் முகவரியை உள்ளிடவும்!');
+        showError(emailError, 'Please Enter your Email Address');
 
         // சரிபார்ப்பு தோல்வி அடைந்தது என்பதால் false எனத் திருப்பியனுப்புகிறது
         return false;
@@ -124,11 +124,11 @@ function validateEmailInput() {
     else if (!isValidEmail(emailValue)) {
 
         // தவறான வடிவமாக இருந்தால் பிழைச் செய்தியைக் காட்டுகிறது
-        showError(emailError, 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும் (எ.கா: user@example.com)!');
+        showError(emailError, 'Please Enter a Valid Email Address (e.g., user@example.com)!');
 
         // சரிபார்ப்பு தோல்வி அடைந்தது என்பதால் false எனத் திருப்பியனுப்புகிறது
         return false;
-    }
+    }   
     // 5. மின்னஞ்சல் அனைத்தும் சரியாக இருந்தால்
     else {
 
@@ -194,7 +194,7 @@ passwordInput.addEventListener('input', function () {
         strengthBar.className = 'progress-bar bg-danger';
 
         // 'Weak Password (பலவீனமானது)' என்ற உரையை அடியில் எழுதுகிறது
-        strengthText.textContent = 'Weak Password (பலவீனமானது)';
+        strengthText.textContent = 'Weak Password';
 
         // அந்த உரைக்குச் சிவப்பு நிறத்தையும் சிறிய எழுத்து வடிவத்தையும் வகுப்பாகத் தருகிறது
         strengthText.className = 'text-danger small mt-1 d-block';
@@ -209,7 +209,7 @@ passwordInput.addEventListener('input', function () {
         strengthBar.className = 'progress-bar bg-warning';
 
         // 'Medium Password (நடுத்தரமானது)' என்ற உரையை அடியில் எழுதுகிறது
-        strengthText.textContent = 'Medium Password (நடுத்தரமானது)';
+        strengthText.textContent = 'Medium Password';
 
         // அந்த உரைக்கு மஞ்சள் நிறத்தையும் சிறிய எழுத்து வடிவத்தையும் வகுப்பாகத் தருகிறது
         strengthText.className = 'text-warning small mt-1 d-block';
@@ -224,7 +224,7 @@ passwordInput.addEventListener('input', function () {
         strengthBar.className = 'progress-bar bg-success';
 
         // 'Strong Password (மிகப் பலமானது)' என்ற உரையை அடியில் எழுதுகிறது
-        strengthText.textContent = 'Strong Password (மிகப் பலமானது)';
+        strengthText.textContent = 'Strong Password';
 
         // அந்த உரைக்குப் பச்சை நிறத்தையும் சிறிய எழுத்து வடிவத்தையும் வகுப்பாகத் தருகிறது
         strengthText.className = 'text-success small mt-1 d-block';
@@ -247,7 +247,7 @@ function validatePasswordInput() {
     if (passwordValue === '') {
 
         // காலியாக இருந்தால் சிவப்பு நிறப் பிழைச் செய்தியைக் காட்டுகிறது
-        showError(passwordError, 'கடவுச்சொல்லை உள்ளிடவும்!');
+        showError(passwordError, 'Please Enter your Password');
 
         // சரிபார்ப்பு தோல்வி அடைந்ததால் false எனத் திருப்பியனுப்புகிறது
         return false;
@@ -295,7 +295,7 @@ loginForm.addEventListener('submit', function (e) {
         loginBtn.disabled = true;
 
         // "Login" உரையை "செயலாக்கப்படுகிறது..." என மாற்றுகிறது
-        btnText.textContent = 'செயலாக்கப்படுகிறது...';
+        btnText.textContent = 'Processing...';
 
         // சுழலும் Spinner-ஐக் காட்டுகிறது
         btnSpinner.classList.remove('d-none');
@@ -315,9 +315,9 @@ loginForm.addEventListener('submit', function (e) {
 
                 // படி 6.3: பயனர் அடித்த தகவலும் நமது Fake Data-வும் சரியானதா எனச் சோதிக்கிறது
                 if (enteredEmail === mockUser.email && enteredPassword === mockUser.password) {
-                    resolve("வெற்றிகரமாக உள்நுழைந்துவிட்டீர்கள்!"); // வெற்றி
+                    resolve("You have successfully logged in!"); // வெற்றி
                 } else {
-                    reject("தவறான மின்னஞ்சல் அல்லது கடவுச்சொல்!"); // தோல்வி
+                    reject("Invalid email or password!"); // தோல்வி
                 }
 
             }, 2000); // 2 வினாடிகள் தாமதம்
